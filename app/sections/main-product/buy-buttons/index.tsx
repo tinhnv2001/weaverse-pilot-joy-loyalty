@@ -1,4 +1,6 @@
 import {
+  JoyMemberExclusiveDeal,
+  type JoyMemberExclusiveDealProps,
   JoyPointsCalculator,
   type JoyPointsCalculatorProps,
 } from "@joy-loyalty/hydrogen";
@@ -110,6 +112,20 @@ export default function ProductATCButtons(props: ProductATCButtonsProps) {
       >
         {atcButtonText}
       </AddToCartButton>
+      {rootData?.joyApiUrl && rootData.joyShopDomain && (
+        <JoyMemberExclusiveDeal
+          apiUrl={rootData.joyApiUrl}
+          shopDomain={rootData.joyShopDomain}
+          assetUrl={rootData.joyAssetUrl ?? undefined}
+          initialData={rootData.joy ?? null}
+          product={product as unknown as JoyMemberExclusiveDealProps["product"]}
+          selectedVariant={
+            selectedVariant as unknown as JoyMemberExclusiveDealProps["selectedVariant"]
+          }
+          isLoggedIn={rootData.joyPoints?.isLoggedIn}
+          loginUrl={joyLoginUrl}
+        />
+      )}
       {rootData?.joyApiUrl && rootData.joyShopDomain && (
         <JoyPointsCalculator
           apiUrl={rootData.joyApiUrl}
